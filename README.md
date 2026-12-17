@@ -51,5 +51,5 @@ Abre `index.html` directo en el navegador para previsualizar antes de publicar.
 
 ## Redirecciones y página 404 (Vercel)
 - `vercel.json` define las redirecciones. Hoy: `/videos` → `https://rabbit-co.wixstudio.com/videos-familia` (temporal, 307). Para agregar otra, copia un bloque dentro de `redirects`.
-- `404.html` es la página de error; Vercel la sirve sola para cualquier ruta que no exista. Usa rutas absolutas (`/assets/...`), así que la foto solo carga publicada, no al abrir el archivo local.
+- `404.html` se sirve para cualquier ruta que no exista y redirige de inmediato al inicio (`/`). La dirección equivocada sigue respondiendo 404, así los buscadores no la indexan.
 - El texto del globo ya no muestra cifras de ventas aleatorias: cada ciudad dice "Client project" / "Proyecto con cliente". Para un texto distinto por ciudad, agrega `note:` al pin en el array `PINS`.
