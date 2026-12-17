@@ -53,3 +53,12 @@ Abre `index.html` directo en el navegador para previsualizar antes de publicar.
 - `vercel.json` define las redirecciones. Hoy: `/videos` → `https://rabbit-co.wixstudio.com/videos-familia` (temporal, 307). Para agregar otra, copia un bloque dentro de `redirects`.
 - `404.html` se sirve para cualquier ruta que no exista y redirige de inmediato al inicio (`/`). La dirección equivocada sigue respondiendo 404, así los buscadores no la indexan.
 - El texto del globo ya no muestra cifras de ventas aleatorias: cada ciudad dice "Client project" / "Proyecto con cliente". Para un texto distinto por ciudad, agrega `note:` al pin en el array `PINS`.
+
+## Blog y recursos descargables
+
+- El contenido vive en `content/`: `content/posts/<id>.<idioma>.md` (artículos) y `content/resources/<id>.<idioma>.md` (guías descargables). Cada uno existe en `en` y `es`.
+- `python3 tools/build.py` genera las páginas del blog (`/en/blog/`, `/es/blog/`), el `sitemap.xml` y los datos que la portada usa para pintar las tarjetas de recursos y los tres artículos más recientes.
+- `python3 tools/build.py --pdf` además regenera los PDF de `assets/resources/` (necesita `pip install reportlab`).
+- Después de editar o agregar un `.md`, corre el script y sube los archivos generados: el sitio sigue siendo estático, sin build en Vercel.
+- La captura de correos usa un formulario de Brevo ("Recursos sebastianortegon.com"). La dirección del formulario está en la constante `BREVO_FORM` de `index.html`; los contactos llegan a la lista del mismo nombre con correo y nombre.
+- `/blog` redirige al blog en el idioma del visitante.

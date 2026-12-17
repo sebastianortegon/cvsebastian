@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Blog — Sebastian Ortegon</title>
+<meta name="robots" content="noindex" />
+<meta http-equiv="refresh" content="0; url=/en/blog/" />
+<script>
+(function(){
+  var lang = 'en';
+  try {
+    var saved = localStorage.getItem('site_lang');
+    if (saved === 'en' || saved === 'es') lang = saved;
+    else if ((navigator.language || 'en').toLowerCase().indexOf('es') === 0) lang = 'es';
+  } catch(e){}
+  location.replace('/' + lang + '/blog/');
+})();
+</script>
+</head>
+<body><p><a href="/en/blog/">Blog</a> · <a href="/es/blog/">Blog en español</a></p></body>
+</html>

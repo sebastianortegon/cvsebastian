@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blog — Sebastian Ortegon</title>
+<meta name="description" content="Notas sobre ecommerce, marketplaces, pauta digital y búsqueda con IA, desde 10 años de trabajo en crecimiento." />
+<link rel="canonical" href="https://www.sebastianortegon.com/es/blog/" />
+<link rel="alternate" hreflang="es" href="https://www.sebastianortegon.com/es/blog/" />
+<link rel="alternate" hreflang="en" href="https://www.sebastianortegon.com/en/blog/" />
+<link rel="icon" href="/assets/favicon/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Blog — Sebastian Ortegon" />
+<meta property="og:description" content="Notas sobre ecommerce, marketplaces, pauta digital y búsqueda con IA, desde 10 años de trabajo en crecimiento." />
+<meta property="og:url" content="https://www.sebastianortegon.com/es/blog/" />
+<meta property="og:image" content="https://www.sebastianortegon.com/assets/og/og-image.jpg" />
+<link rel="stylesheet" href="/assets/blog.css" />
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/#es"><img src="/assets/img/profile.jpeg" alt="" /><span><strong>Sebastian Ortegon</strong><small>Consultor de Crecimiento</small></span></a>
+  <nav>
+    <a href="/#es">Inicio</a>
+    <a href="/es/blog/">Blog</a>
+    <a href="/?r=1#es">Recursos gratuitos</a>
+    <a class="lang" href="/en/blog/" hreflang="en">EN</a>
+  </nav>
+</header>
+<main>
+<section class="blog-head">
+  <h1>Blog</h1>
+  <p class="sub">Notas sobre ecommerce, marketplaces, pauta digital y búsqueda con IA, desde 10 años de trabajo en crecimiento.</p>
+</section>
+<section class="blog-latest">
+  <h2 class="label">Lo más nuevo</h2>
+  <article class="card featured" data-cat="marketplaces">
+  <span class="tag">Marketplaces</span>
+  <h3><a href="/es/blog/marketplaces-latinoamerica-tiktok-shop-temu-mercado-libre/">TikTok Shop, Temu y Mercado Libre: el nuevo mapa de marketplaces en Latinoamérica</a></h3>
+  <p>Latinoamérica es la región donde más crece el ecommerce y donde más competidores están entrando. Cómo decidir en qué marketplaces estar sin dispersar el esfuerzo.</p>
+  <div class="meta">Por Sebastian Ortegon · <time datetime="2026-12-17">17 dic 2026</time></div>
+  <a class="more" href="/es/blog/marketplaces-latinoamerica-tiktok-shop-temu-mercado-libre/">Leer el artículo →</a>
+</article>
+</section>
+<section class="blog-all">
+  <h2 class="label">Todos los artículos</h2>
+  <div class="chips" id="chips"><button class="chip active" data-cat="all">Todos</button><button class="chip" data-cat="marketplaces">Marketplaces</button><button class="chip" data-cat="ai">IA y búsqueda</button><button class="chip" data-cat="ecommerce">Ecommerce</button><button class="chip" data-cat="ads">Pauta digital</button></div>
+  <div class="grid" id="grid">
+<article class="card" data-cat="marketplaces">
+  <span class="tag">Marketplaces</span>
+  <h3><a href="/es/blog/marketplaces-latinoamerica-tiktok-shop-temu-mercado-libre/">TikTok Shop, Temu y Mercado Libre: el nuevo mapa de marketplaces en Latinoamérica</a></h3>
+  <p>Latinoamérica es la región donde más crece el ecommerce y donde más competidores están entrando. Cómo decidir en qué marketplaces estar sin dispersar el esfuerzo.</p>
+  <div class="meta">Por Sebastian Ortegon · <time datetime="2026-12-17">17 dic 2026</time></div>
+  
+</article>
+<article class="card" data-cat="ai">
+  <span class="tag">IA y búsqueda</span>
+  <h3><a href="/es/blog/busqueda-con-ia-ecommerce/">La búsqueda con IA ya vende, pero todavía no reemplaza al SEO</a></h3>
+  <p>El tráfico que llega a las tiendas desde asistentes de IA se multiplicó en 2026 y convierte mejor que el promedio. Aun así, sigue siendo una parte pequeña del total. Esto es lo que haría hoy con un ecommerce.</p>
+  <div class="meta">Por Sebastian Ortegon · <time datetime="2026-12-17">17 dic 2026</time></div>
+  
+</article>
+<article class="card" data-cat="ecommerce">
+  <span class="tag">Ecommerce</span>
+  <h3><a href="/es/blog/comercio-agentico-que-preparar/">Comercio agéntico: qué pasó en 2026 y qué conviene preparar</a></h3>
+  <p>Este año se anunciaron estándares para que los asistentes de IA compren por el cliente, y también hubo marcha atrás en el pago dentro del chat. Lo que sí vale la pena dejar listo en tu tienda.</p>
+  <div class="meta">Por Sebastian Ortegon · <time datetime="2026-12-17">17 dic 2026</time></div>
+  
+</article>
+<article class="card" data-cat="ads">
+  <span class="tag">Pauta digital</span>
+  <h3><a href="/es/blog/google-meta-automatizacion-pauta/">Google y Meta automatizaron tus campañas: qué te queda por dirigir</a></h3>
+  <p>En 2026 las plataformas asumieron más decisiones de segmentación, puja y creatividad. Las palancas que siguen en tus manos son menos, pero pesan más.</p>
+  <div class="meta">Por Sebastian Ortegon · <time datetime="2026-12-17">17 dic 2026</time></div>
+  
+</article>
+  </div>
+</section>
+<script>
+(function(){
+  var chips = document.getElementById('chips'), grid = document.getElementById('grid');
+  chips.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-cat]'); if (!b) return;
+    var cat = b.getAttribute('data-cat');
+    chips.querySelectorAll('button').forEach(function(x){ x.classList.toggle('active', x === b); });
+    grid.querySelectorAll('.card').forEach(function(c){
+      c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? '' : 'none';
+    });
+  });
+  try { localStorage.setItem('site_lang', 'es'); } catch(e){}
+})();
+</script>
+</main>
+<footer class="foot">
+  <div class="contact-cta"><p>¿Buscas aumentar tus ventas online?</p><a class="btn primary" href="mailto:sebastianortegon@gmail.com">Escríbeme</a></div>
+  <p class="copy">Sebastian Ortegon · Consultor de Crecimiento</p>
+</footer>
+</body>
+</html>

@@ -319,6 +319,52 @@
     .marquee-track{ gap:36px; }
     .marquee-track img{ height:30px; }
   }
+
+  /* ================= RESOURCES + BLOG TEASER ================= */
+  .extras{ margin-top:56px; }
+  @media (min-width:900px){ .extras{ padding:0 80px; } }
+  .extras .intro{ font-size:15.5px; color:#2c2c2e; max-width:720px; margin:-8px 0 22px; }
+  .res-grid,.post-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+  .res-card,.post-card{
+    border:1px solid var(--line); border-radius:16px; padding:20px; background:#fff;
+    display:flex; flex-direction:column; align-items:flex-start; gap:10px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .res-card:hover,.post-card:hover{ transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,.07); }
+  .res-num{ font-size:12px; font-weight:800; color:var(--accent-dark); letter-spacing:.06em; }
+  .res-card h3,.post-card h3{ font-size:16.5px; line-height:1.3; margin:0; }
+  .res-card p,.post-card p{ font-size:14px; color:#3a3a3d; margin:0; flex:1; }
+  .post-card{ text-decoration:none; color:inherit; }
+  .post-tag{
+    font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+    color:#7a4f00; background:#fdf1d8; border-radius:999px; padding:4px 10px;
+  }
+  .post-date{ font-size:12.5px; color:var(--muted); }
+  .extras .all-link{ margin-top:20px; }
+  .modal{
+    position:fixed; inset:0; z-index:100; background:rgba(23,23,26,.55);
+    display:flex; align-items:center; justify-content:center; padding:20px;
+  }
+  .modal[hidden]{ display:none; }
+  .modal-box{
+    position:relative; background:#fff; border-radius:20px; padding:32px 28px 28px;
+    width:100%; max-width:420px; box-shadow:0 20px 60px rgba(0,0,0,.25);
+  }
+  .modal-box h3{ font-size:20px; line-height:1.3; margin:0 28px 10px 0; }
+  .modal-box p{ font-size:14px; color:#3a3a3d; margin:0 0 16px; }
+  .modal-x{
+    position:absolute; top:14px; right:14px; width:32px; height:32px; border-radius:50%;
+    border:none; background:var(--bg-side); font-size:18px; line-height:1; cursor:pointer;
+  }
+  .modal-box label{ display:block; font-size:12.5px; font-weight:700; margin-bottom:12px; }
+  .modal-box input[type=text],.modal-box input[type=email]{
+    display:block; width:100%; margin-top:5px; padding:11px 12px; font-size:15px;
+    border:1.5px solid var(--line); border-radius:10px; font-family:inherit;
+  }
+  .modal-box input:focus{ outline:none; border-color:var(--accent-dark); }
+  .modal-box .hp{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+  .modal-box .form-err{ color:#b3261e; font-weight:700; margin:0 0 12px; }
+  .modal-box .btn{ width:100%; padding:12px 16px; font-size:14px; }
 </style>
 </head>
 <body>
@@ -417,6 +463,19 @@
         </div>
       </section>
 
+      <section class="extras" id="resources">
+        <h2 class="section-title" data-i18n="res_title">Free resources</h2>
+        <p class="intro" data-i18n="res_intro">Six practical guides and templates from my work with ecommerce and marketing teams. Leave your email and download them.</p>
+        <div class="res-grid" id="resGrid"></div>
+      </section>
+
+      <section class="extras" id="blog">
+        <h2 class="section-title" data-i18n="blog_title">From the blog</h2>
+        <p class="intro" data-i18n="blog_intro">Notes on ecommerce, marketplaces, paid media and AI search.</p>
+        <div class="post-grid" id="postGrid"></div>
+        <a class="btn all-link" id="blogAll" href="/en/blog/" data-i18n="blog_all">See all articles</a>
+      </section>
+
       <section class="globe-section" aria-label="Countries worked in">
         <div class="globe-wrap" id="globeWrap">
           <canvas id="globeCanvas"></canvas>
@@ -465,7 +524,19 @@
       partner_desktop: "Official partner:",
       partner_mobile: "Oh, I'm also an official partner of:",
       sales_suffix: "USD in sales",
-      cv_file: "assets/cv/cvsebastian_en.pdf"
+      cv_file: "assets/cv/cvsebastian_en.pdf",
+      res_title: "Free resources",
+      res_intro: "Six practical guides and templates from my work with ecommerce and marketing teams. Leave your email and download them.",
+      blog_title: "From the blog",
+      blog_intro: "Notes on ecommerce, marketplaces, paid media and AI search.",
+      blog_all: "See all articles",
+      m_text: "Leave your email to download it. I'll also send you new resources from time to time; you can unsubscribe whenever you want.",
+      m_name: "First name (optional)",
+      m_email: "Email",
+      m_err: "Please enter a valid email.",
+      m_submit: "Download",
+      m_ok: "Thank you. Your download is ready:",
+      m_dl: "Download PDF"
     },
     es: {
       meta_title: "Sebastian Ortegon — Consultor de Crecimiento",
@@ -485,7 +556,19 @@
       partner_desktop: "Partner oficial:",
       partner_mobile: "Ah, y también soy partner oficial de:",
       sales_suffix: "USD en ventas",
-      cv_file: "assets/cv/cvsebastian_es.pdf"
+      cv_file: "assets/cv/cvsebastian_es.pdf",
+      res_title: "Recursos gratuitos",
+      res_intro: "Seis guías y plantillas prácticas, sacadas de mi trabajo con equipos de ecommerce y mercadeo. Deja tu correo y descárgalas.",
+      blog_title: "Del blog",
+      blog_intro: "Notas sobre ecommerce, marketplaces, pauta digital y búsqueda con IA.",
+      blog_all: "Ver todos los artículos",
+      m_text: "Deja tu correo para descargarlo. De vez en cuando te enviaré recursos nuevos; puedes darte de baja cuando quieras.",
+      m_name: "Nombre (opcional)",
+      m_email: "Correo",
+      m_err: "Escribe un correo válido.",
+      m_submit: "Descargar",
+      m_ok: "Gracias. Tu descarga está lista:",
+      m_dl: "Descargar PDF"
     }
   };
 
@@ -535,6 +618,7 @@
     window.SITE_LANG = lang;
     try { localStorage.setItem('site_lang', lang); } catch(e){}
     try { history.replaceState(null, '', '#' + lang); } catch(e){}
+    if (window.renderExtras) window.renderExtras(lang);
   }
 
   window.SITE_LANG = detectLang();
@@ -1277,6 +1361,135 @@
   computeTourTargets();
   routeInitialD = Math.max(1, Math.abs(angDiff(tourTargetRotY, normalizeRot(rotY))));
   requestAnimationFrame(tick);
+})();
+</script>
+
+  <div class="modal" id="leadModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="leadTitle">
+      <button class="modal-x" id="leadClose" type="button" aria-label="Close">&times;</button>
+      <h3 id="leadTitle"></h3>
+      <form id="leadForm" novalidate>
+        <p data-i18n="m_text">Leave your email to download it. I'll also send you new resources from time to time; you can unsubscribe whenever you want.</p>
+        <label><span data-i18n="m_name">First name (optional)</span><input type="text" name="NOMBRE" autocomplete="given-name" /></label>
+        <label><span data-i18n="m_email">Email</span><input type="email" name="EMAIL" required autocomplete="email" /></label>
+        <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="form-err" id="leadErr" hidden data-i18n="m_err">Please enter a valid email.</p>
+        <button class="btn primary" type="submit" data-i18n="m_submit">Download</button>
+      </form>
+      <div id="leadDone" hidden>
+        <p data-i18n="m_ok">Thank you. Your download is ready:</p>
+        <a class="btn primary" id="leadLink" href="#" target="_blank" rel="noopener" data-i18n="m_dl">Download PDF</a>
+      </div>
+    </div>
+  </div>
+
+<!-- SITE_DATA:START -->
+<script>window.SITE_DATA = {"resources": [{"id": "ecommerce-migration-seo", "en": {"title": "Checklist: migrate your ecommerce without losing SEO", "desc": "28 checks to change platforms and keep your organic traffic", "file": "/assets/resources/ecommerce-migration-seo-en.pdf"}, "es": {"title": "Checklist: migrar tu ecommerce sin perder SEO", "desc": "28 puntos para cambiar de plataforma y conservar tu tráfico orgánico", "file": "/assets/resources/ecommerce-migration-seo-es.pdf"}}, {"id": "ad-budget-roas-template", "en": {"title": "Template: ad budget and ROAS calculator", "desc": "How much to invest, what return to demand and when to switch a campaign off", "file": "/assets/resources/ad-budget-roas-template-en.pdf"}, "es": {"title": "Plantilla: presupuesto de pauta y cálculo de ROAS", "desc": "Cuánto invertir, qué retorno exigir y cuándo apagar una campaña", "file": "/assets/resources/ad-budget-roas-template-es.pdf"}}, {"id": "shopify-launch-30-days", "en": {"title": "Guide: launch your Shopify store in 30 days", "desc": "A week-by-week plan to start selling without improvising", "file": "/assets/resources/shopify-launch-30-days-en.pdf"}, "es": {"title": "Guía: lanza tu tienda Shopify en 30 días", "desc": "Un plan semana a semana para salir a vender sin improvisar", "file": "/assets/resources/shopify-launch-30-days-es.pdf"}}, {"id": "marketing-team-audit", "en": {"title": "Checklist: audit your marketing team", "desc": "30 questions to find where growth is leaking", "file": "/assets/resources/marketing-team-audit-en.pdf"}, "es": {"title": "Checklist: audita tu equipo de mercadeo", "desc": "30 preguntas para saber dónde se pierde el crecimiento", "file": "/assets/resources/marketing-team-audit-es.pdf"}}, {"id": "peak-season-calendar", "en": {"title": "Calendar: peak-season campaigns", "desc": "What to prepare and when, so you reach every date ready", "file": "/assets/resources/peak-season-calendar-en.pdf"}, "es": {"title": "Calendario: campañas de temporada alta", "desc": "Qué preparar y cuándo, para llegar a cada fecha con todo listo", "file": "/assets/resources/peak-season-calendar-es.pdf"}}, {"id": "geo-ai-answers-guide", "en": {"title": "GEO guide: how to show up in AI answers", "desc": "What to do so ChatGPT, Gemini and AI search recommend your brand", "file": "/assets/resources/geo-ai-answers-guide-en.pdf"}, "es": {"title": "Guía GEO: cómo aparecer en respuestas de IA", "desc": "Qué hacer para que ChatGPT, Gemini y los buscadores con IA recomienden tu marca", "file": "/assets/resources/geo-ai-answers-guide-es.pdf"}}], "posts": [{"en": {"title": "TikTok Shop, Temu and Mercado Libre: the new marketplace map in Latin America", "excerpt": "Latin America is where ecommerce is growing fastest and where the most competitors are arriving. How to decide which marketplaces to be on without spreading your effort thin.", "url": "/en/blog/latin-america-marketplaces-tiktok-shop-temu-mercado-libre/", "date": "2026-12-17", "category": "marketplaces"}, "es": {"title": "TikTok Shop, Temu y Mercado Libre: el nuevo mapa de marketplaces en Latinoamérica", "excerpt": "Latinoamérica es la región donde más crece el ecommerce y donde más competidores están entrando. Cómo decidir en qué marketplaces estar sin dispersar el esfuerzo.", "url": "/es/blog/marketplaces-latinoamerica-tiktok-shop-temu-mercado-libre/", "date": "2026-12-17", "category": "marketplaces"}}, {"en": {"title": "AI search already sells, but it has not replaced SEO yet", "excerpt": "Traffic reaching stores from AI assistants multiplied in 2026 and converts better than average. It is still a small share of the total. Here is what I would do with an ecommerce today.", "url": "/en/blog/ai-search-ecommerce/", "date": "2026-12-17", "category": "ai"}, "es": {"title": "La búsqueda con IA ya vende, pero todavía no reemplaza al SEO", "excerpt": "El tráfico que llega a las tiendas desde asistentes de IA se multiplicó en 2026 y convierte mejor que el promedio. Aun así, sigue siendo una parte pequeña del total. Esto es lo que haría hoy con un ecommerce.", "url": "/es/blog/busqueda-con-ia-ecommerce/", "date": "2026-12-17", "category": "ai"}}, {"en": {"title": "Agentic commerce: what happened in 2026 and what is worth preparing", "excerpt": "This year brought standards that let AI assistants buy on a customer's behalf, and also a step back on in-chat checkout. Here is what is worth getting ready in your store.", "url": "/en/blog/agentic-commerce-what-to-prepare/", "date": "2026-12-17", "category": "ecommerce"}, "es": {"title": "Comercio agéntico: qué pasó en 2026 y qué conviene preparar", "excerpt": "Este año se anunciaron estándares para que los asistentes de IA compren por el cliente, y también hubo marcha atrás en el pago dentro del chat. Lo que sí vale la pena dejar listo en tu tienda.", "url": "/es/blog/comercio-agentico-que-preparar/", "date": "2026-12-17", "category": "ecommerce"}}], "categories": {"ai": {"en": "AI & search", "es": "IA y búsqueda"}, "ecommerce": {"en": "Ecommerce", "es": "Ecommerce"}, "ads": {"en": "Paid media", "es": "Pauta digital"}, "marketplaces": {"en": "Marketplaces", "es": "Marketplaces"}, "retro": {"en": "Retrospectives", "es": "Retrospectivas"}}};</script>
+<!-- SITE_DATA:END -->
+<script>
+(function(){
+  "use strict";
+  var D = window.SITE_DATA || {};
+  var RES = D.resources || [], POSTS = D.posts || [], CATS = D.categories || {};
+  var BREVO_FORM = 'https://b414a71f.sibforms.com/serve/MUIFAKpLaYsTqr_F4TicbsxwOoIn_hS-Z3O7tBDDlwgNCUQhglji-pXXzQ9SGJdEL-mSmWAVEdNTTX3ZDovvDS160GjDu_p0KO674PYarBm_r4IlKRaSvM4E5-9rsvtzPj4NN6XeU80YtsjlwLR0btvb2KaVO8DfZZ2WHeGaWwTbeE4pcMp5BXxYKyCOW8OnpBTiEIWcPkecTM7IMw==';
+  var MONTHS = {
+    en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    es:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']
+  };
+  var BTN = { en:'Get it free', es:'Descárgalo gratis' };
+  var lang = 'en', current = null, started = false;
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
+  }
+  function fmtDate(iso){
+    var p = iso.split('-'), m = MONTHS[lang][parseInt(p[1], 10) - 1], d = parseInt(p[2], 10);
+    return lang === 'es' ? d + ' ' + m + ' ' + p[0] : m + ' ' + d + ', ' + p[0];
+  }
+  function byId(id){ return document.getElementById(id); }
+
+  function render(){
+    var rg = byId('resGrid'), pg = byId('postGrid'), all = byId('blogAll');
+    if (rg){
+      rg.innerHTML = RES.map(function(r, i){
+        var x = r[lang] || r.en;
+        return '<article class="res-card"><span class="res-num">0' + (i + 1) + '</span><h3>' + esc(x.title) +
+          '</h3><p>' + esc(x.desc) + '</p><button class="btn" type="button" data-res="' + esc(r.id) + '">' +
+          BTN[lang] + '</button></article>';
+      }).join('');
+    }
+    if (pg){
+      pg.innerHTML = POSTS.map(function(p){
+        var x = p[lang] || p.en, cat = (CATS[x.category] || {})[lang] || '';
+        return '<a class="post-card" href="' + esc(x.url) + '"><span class="post-tag">' + esc(cat) + '</span><h3>' +
+          esc(x.title) + '</h3><p>' + esc(x.excerpt) + '</p><span class="post-date">' + fmtDate(x.date) + '</span></a>';
+      }).join('');
+    }
+    if (all) all.setAttribute('href', '/' + lang + '/blog/');
+    if (current) fillModal();
+  }
+
+  function leadKnown(){ try { return localStorage.getItem('lead_ok') === '1'; } catch(e){ return false; } }
+
+  function fillModal(){
+    var x = current[lang] || current.en;
+    byId('leadTitle').textContent = x.title;
+    byId('leadLink').setAttribute('href', x.file);
+  }
+  function showDone(){
+    byId('leadForm').hidden = true;
+    byId('leadDone').hidden = false;
+  }
+  function openModal(id){
+    current = null;
+    for (var i = 0; i < RES.length; i++) if (RES[i].id === id) current = RES[i];
+    if (!current) return;
+    fillModal();
+    byId('leadErr').hidden = true;
+    byId('leadForm').hidden = leadKnown();
+    byId('leadDone').hidden = !leadKnown();
+    byId('leadModal').hidden = false;
+    if (!leadKnown()) byId('leadForm').elements.EMAIL.focus();
+  }
+  function closeModal(){ byId('leadModal').hidden = true; current = null; }
+
+  function start(){
+    started = true;
+    document.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-res]') : null;
+      if (b){ openModal(b.getAttribute('data-res')); return; }
+      if (e.target === byId('leadModal') || e.target === byId('leadClose')) closeModal();
+    });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+    byId('leadForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var f = e.target, email = f.elements.EMAIL.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ byId('leadErr').hidden = false; return; }
+      byId('leadErr').hidden = true;
+      var body = new URLSearchParams();
+      body.append('EMAIL', email);
+      body.append('NOMBRE', f.elements.NOMBRE.value.trim());
+      body.append('email_address_check', f.elements.email_address_check.value);
+      body.append('locale', lang);
+      body.append('html_type', 'simple');
+      var done = function(){ try { localStorage.setItem('lead_ok', '1'); } catch(e){} showDone(); };
+      fetch(BREVO_FORM, { method:'POST', mode:'no-cors', body:body }).then(done, done);
+    });
+    var r = null;
+    try { r = new URLSearchParams(location.search).get('r'); } catch(e){}
+    if (r === '1'){
+      var sec = byId('resources');
+      if (sec && sec.scrollIntoView) sec.scrollIntoView();
+    } else if (r){
+      openModal(r);
+    }
+  }
+
+  window.renderExtras = function(l){
+    lang = l === 'es' ? 'es' : 'en';
+    render();
+    if (!started) start();
+  };
 })();
 </script>
 </body>
