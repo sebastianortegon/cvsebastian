@@ -48,3 +48,8 @@ Es un sitio estático (HTML + CSS + JS inline, sin build step, sin dependencias 
 - Cualquier hosting compartido tradicional también sirve: sube todos los archivos (`index.html` + `assets/`) a la raíz del dominio.
 
 Abre `index.html` directo en el navegador para previsualizar antes de publicar.
+
+## Redirecciones y página 404 (Vercel)
+- `vercel.json` define las redirecciones. Hoy: `/videos` → `https://rabbit-co.wixstudio.com/videos-familia` (temporal, 307). Para agregar otra, copia un bloque dentro de `redirects`.
+- `404.html` es la página de error; Vercel la sirve sola para cualquier ruta que no exista. Usa rutas absolutas (`/assets/...`), así que la foto solo carga publicada, no al abrir el archivo local.
+- El texto del globo ya no muestra cifras de ventas aleatorias: cada ciudad dice "Client project" / "Proyecto con cliente". Para un texto distinto por ciudad, agrega `note:` al pin en el array `PINS`.
