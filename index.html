@@ -320,6 +320,33 @@
     .marquee-track img{ height:30px; }
   }
 
+  /* ================= LOGO WALL + PROJECTS ================= */
+  .logo-wall{ margin-top:26px; }
+  @media (min-width:900px){ .logo-wall{ padding:0 80px; } }
+  .logo-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+  }
+  .logo-cell{ background:#fff; display:flex; align-items:center; justify-content:center; padding:22px 18px; min-height:92px; }
+  .logo-cell img{ max-height:40px; max-width:130px; width:auto; object-fit:contain; }
+  @media (max-width:640px){
+    .logo-grid{ grid-template-columns:repeat(3, 1fr); }
+    .logo-cell{ padding:16px 10px; min-height:74px; }
+    .logo-cell img{ max-height:30px; max-width:88px; }
+  }
+  .proj-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+  .proj-card{ border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
+  .proj-img{
+    aspect-ratio:4 / 3; background:var(--bg-side); display:flex; align-items:center; justify-content:center;
+    color:var(--muted); font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  }
+  .proj-img img{ width:100%; height:100%; object-fit:cover; }
+  .proj-body{ padding:18px 20px 20px; display:flex; flex-direction:column; gap:8px; }
+  .proj-tag{ font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--accent-dark); }
+  .proj-body h3{ font-size:16.5px; line-height:1.3; margin:0; }
+  .proj-body p{ font-size:14px; color:#3a3a3d; margin:0; }
+  .proj-body p.pending{ color:var(--muted); font-style:italic; }
+
   /* ================= RESOURCES + BLOG TEASER ================= */
   .extras{ margin-top:56px; }
   @media (min-width:900px){ .extras{ padding:0 80px; } }
@@ -416,51 +443,27 @@
         <p class="trust" data-i18n="trust">You may not know me yet, but you'll probably recognize some of the brands I've helped grow:</p>
       </section>
 
-      <section class="marquee-block" aria-label="Client brands">
-        <div class="marquee-viewport marquee-right">
-          <div class="marquee-track">
-            <img class="logo-img" src="assets/logos/smurfit-kappa.png" alt="Smurfit Kappa" />
-            <img class="logo-img" src="assets/logos/carvajal.png" alt="Carvajal" />
-            <img class="logo-img" src="assets/logos/tecnoquimicas.png" alt="Tecnoquimicas" />
-            <img class="logo-img" src="assets/logos/gobierno-colombia.png" alt="Gobierno de Colombia" />
-            <img class="logo-img" src="assets/logos/haceb.png" alt="Haceb" />
-            <img class="logo-img" src="assets/logos/colombina.png" alt="Colombina" />
-            <img class="logo-img" src="assets/logos/aromasense.png" alt="Aromasense" />
-            <img class="logo-img" src="assets/logos/arrurru.png" alt="Arrurru" />
-            <img class="logo-img" src="assets/logos/bioherbal.png" alt="Bioherbal" />
-            <!-- duplicate for seamless loop -->
-            <img class="logo-img" src="assets/logos/smurfit-kappa.png" alt="Smurfit Kappa" />
-            <img class="logo-img" src="assets/logos/carvajal.png" alt="Carvajal" />
-            <img class="logo-img" src="assets/logos/tecnoquimicas.png" alt="Tecnoquimicas" />
-            <img class="logo-img" src="assets/logos/gobierno-colombia.png" alt="Gobierno de Colombia" />
-            <img class="logo-img" src="assets/logos/haceb.png" alt="Haceb" />
-            <img class="logo-img" src="assets/logos/colombina.png" alt="Colombina" />
-            <img class="logo-img" src="assets/logos/aromasense.png" alt="Aromasense" />
-            <img class="logo-img" src="assets/logos/arrurru.png" alt="Arrurru" />
-            <img class="logo-img" src="assets/logos/bioherbal.png" alt="Bioherbal" />
-          </div>
+      <section class="logo-wall" aria-label="Client brands">
+        <div class="logo-grid">
+          <div class="logo-cell"><img class="logo-img" src="assets/logos/smurfit-kappa.png" alt="Smurfit Kappa" loading="lazy" /></div>
+          <div class="logo-cell"><img class="logo-img" src="assets/logos/carvajal.png" alt="Carvajal" loading="lazy" /></div>
+          <div class="logo-cell"><img class="logo-img" src="assets/logos/tecnoquimicas.png" alt="Tecnoquímicas" loading="lazy" /></div>
+          <div class="logo-cell"><img class="logo-img" src="assets/logos/gobierno-colombia.png" alt="Gobierno de Colombia" loading="lazy" /></div>
+          <div class="logo-cell"><img class="logo-img" src="assets/logos/procolombia.png" alt="ProColombia" loading="lazy" /></div>
+          <div class="logo-cell"><img class="logo-img" src="assets/logos/haceb.png" alt="Haceb" loading="lazy" /></div>
+          <div class="logo-cell"><img class="logo-img" src="assets/logos/colombina.png" alt="Colombina" loading="lazy" /></div>
+          <div class="logo-cell"><img class="logo-img" src="assets/logos/eurekakids.png" alt="EurekaKids" loading="lazy" /></div>
+          <div class="logo-cell"><img class="logo-img" src="assets/logos/la-french-tech.png" alt="La French Tech" loading="lazy" /></div>
+          <div class="logo-cell"><img class="logo-img" src="assets/logos/asocana.png" alt="Asocaña" loading="lazy" /></div>
+          <div class="logo-cell"><img class="logo-img" src="assets/logos/ccca-cali.png" alt="Centro Cultural Colombo Americano Cali" loading="lazy" /></div>
+          <div class="logo-cell"><img class="logo-img" src="assets/logos/menticol.png" alt="Menticol" loading="lazy" /></div>
         </div>
-        <div class="marquee-viewport marquee-left">
-          <div class="marquee-track">
-            <img class="logo-img" src="assets/logos/la-french-tech.png" alt="La French Tech" />
-            <img class="logo-img" src="assets/logos/asocana.png" alt="Asocaña" />
-            <img class="logo-img" src="assets/logos/eurekakids.png" alt="EurekaKids" />
-            <img class="logo-img" src="assets/logos/procolombia.png" alt="ProColombia" />
-            <img class="logo-img" src="assets/logos/ccca-cali.png" alt="Centro Cultural Colombo Americano Cali" />
-            <img class="logo-img" src="assets/logos/menticol.png" alt="Menticol" />
-            <img class="logo-img" src="assets/logos/sun-pro.png" alt="Sun Pro" />
-            <img class="logo-img" src="assets/logos/intibon.png" alt="Intibon" />
-            <!-- duplicate for seamless loop -->
-            <img class="logo-img" src="assets/logos/la-french-tech.png" alt="La French Tech" />
-            <img class="logo-img" src="assets/logos/asocana.png" alt="Asocaña" />
-            <img class="logo-img" src="assets/logos/eurekakids.png" alt="EurekaKids" />
-            <img class="logo-img" src="assets/logos/procolombia.png" alt="ProColombia" />
-            <img class="logo-img" src="assets/logos/ccca-cali.png" alt="Centro Cultural Colombo Americano Cali" />
-            <img class="logo-img" src="assets/logos/menticol.png" alt="Menticol" />
-            <img class="logo-img" src="assets/logos/sun-pro.png" alt="Sun Pro" />
-            <img class="logo-img" src="assets/logos/intibon.png" alt="Intibon" />
-          </div>
-        </div>
+      </section>
+
+      <section class="extras" id="projects">
+        <h2 class="section-title" data-i18n="proj_title">Featured projects</h2>
+        <p class="intro" data-i18n="proj_intro">A selection of my work with brands and public entities.</p>
+        <div class="proj-grid" id="projGrid"></div>
       </section>
 
       <section class="extras" id="resources">
@@ -525,6 +528,8 @@
       partner_mobile: "Oh, I'm also an official partner of:",
       sales_suffix: "USD in sales",
       cv_file: "assets/cv/cvsebastian_en.pdf",
+      proj_title: "Featured projects",
+      proj_intro: "A selection of my work with brands and public entities.",
       res_title: "Free resources",
       res_intro: "Six practical guides and templates from my work with ecommerce and marketing teams. Leave your email and download them.",
       blog_title: "From the blog",
@@ -557,6 +562,8 @@
       partner_mobile: "Ah, y también soy partner oficial de:",
       sales_suffix: "USD en ventas",
       cv_file: "assets/cv/cvsebastian_es.pdf",
+      proj_title: "Proyectos destacados",
+      proj_intro: "Una selección de mi trabajo con marcas y entidades públicas.",
       res_title: "Recursos gratuitos",
       res_intro: "Seis guías y plantillas prácticas, sacadas de mi trabajo con equipos de ecommerce y mercadeo. Deja tu correo y descárgalas.",
       blog_title: "Del blog",
@@ -1397,6 +1404,30 @@
     es:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']
   };
   var BTN = { en:'Get it free', es:'Descárgalo gratis' };
+
+  // Featured projects. Set "img" to a file path (e.g. "assets/projects/krika.jpg") to replace the placeholder.
+  // "pending": true marks text that still has to be written.
+  var PH = { en:'Photo pending', es:'Foto pendiente' };
+  var PROJECTS = [
+    { img:null,
+      en:{ tag:"Ecommerce · Beauty retail", title:"Krika Cosmetics: ecommerce migration", text:"Ad spend fell 33% while online sales grew 50%. ROAS went from 2.7x to 6x." },
+      es:{ tag:"Ecommerce · Retail de belleza", title:"Krika Cosmetics: migración de ecommerce", text:"La inversión publicitaria bajó 33 % mientras las ventas online crecieron 50 %. El ROAS pasó de 2,7x a 6x." } },
+    { img:null,
+      en:{ tag:"Ecommerce · Launches", title:"Shopify store launches", text:"New online stores for client brands, some reaching USD 100,000 in revenue in their first month." },
+      es:{ tag:"Ecommerce · Lanzamientos", title:"Lanzamientos de tiendas en Shopify", text:"Tiendas nuevas para marcas cliente, algunas con USD 100.000 en ingresos durante su primer mes." } },
+    { img:null,
+      en:{ tag:"Paid media · Campaigns", title:"Anniversary campaign", text:"USD 175,000 in revenue from a USD 750 ad investment." },
+      es:{ tag:"Pauta digital · Campañas", title:"Campaña de aniversario", text:"USD 175.000 en ingresos con una inversión de USD 750 en pauta." } },
+    { img:null,
+      en:{ tag:"Marketplaces · Hair care", title:"HAIRFIT in 5 countries", text:"Amazon, eBay, Walmart, MercadoLibre, Falabella and Linio, plus expansion plans for 15+ countries." },
+      es:{ tag:"Marketplaces · Cuidado capilar", title:"HAIRFIT en 5 países", text:"Amazon, eBay, Walmart, MercadoLibre, Falabella y Linio, además de planes de expansión para más de 15 países." } },
+    { img:null,
+      en:{ tag:"Packaging design · Smurfit Kappa", title:"Smurfit Kappa Awards 2017", text:"Winning design that simplified logistics for KH-7. Packaging for Procter & Gamble, Kellogg's and Nestlé." },
+      es:{ tag:"Diseño de empaques · Smurfit Kappa", title:"Smurfit Kappa Awards 2017", text:"Diseño ganador que simplificó la logística de KH-7. Empaques para Procter & Gamble, Kellogg's y Nestlé." } },
+    { img:null, pending:true,
+      en:{ tag:"Public sector · Regions", title:"Work with rural entrepreneurs", text:"Pending: project, entity, year and results." },
+      es:{ tag:"Sector público · Regiones", title:"Trabajo con emprendedores rurales", text:"Pendiente: proyecto, entidad, año y resultados." } }
+  ];
   var lang = 'en', current = null, started = false;
 
   function esc(s){
@@ -1423,6 +1454,16 @@
         var x = p[lang] || p.en, cat = (CATS[x.category] || {})[lang] || '';
         return '<a class="post-card" href="' + esc(x.url) + '"><span class="post-tag">' + esc(cat) + '</span><h3>' +
           esc(x.title) + '</h3><p>' + esc(x.excerpt) + '</p><span class="post-date">' + fmtDate(x.date) + '</span></a>';
+      }).join('');
+    }
+    var pj = byId('projGrid');
+    if (pj){
+      pj.innerHTML = PROJECTS.map(function(p){
+        var x = p[lang] || p.en;
+        var img = p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(x.title) + '" loading="lazy" />' : PH[lang];
+        return '<article class="proj-card"><div class="proj-img">' + img + '</div><div class="proj-body"><span class="proj-tag">' +
+          esc(x.tag) + '</span><h3>' + esc(x.title) + '</h3><p' + (p.pending ? ' class="pending"' : '') + '>' + esc(x.text) +
+          '</p></div></article>';
       }).join('');
     }
     if (all) all.setAttribute('href', '/' + lang + '/blog/');

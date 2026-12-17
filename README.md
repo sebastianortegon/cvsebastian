@@ -62,3 +62,7 @@ Abre `index.html` directo en el navegador para previsualizar antes de publicar.
 - Después de editar o agregar un `.md`, corre el script y sube los archivos generados: el sitio sigue siendo estático, sin build en Vercel.
 - La captura de correos usa un formulario de Brevo ("Recursos sebastianortegon.com"). La dirección del formulario está en la constante `BREVO_FORM` de `index.html`; los contactos llegan a la lista del mismo nombre con correo y nombre.
 - `/blog` redirige al blog en el idioma del visitante.
+
+## Logos y proyectos destacados
+- Los logos de clientes ya no rotan: son una cuadrícula fija (`.logo-grid` en `index.html`). Para agregar o quitar uno, copia o borra una línea `<div class="logo-cell">…</div>`; conviene mantener múltiplos de 4.
+- "Proyectos destacados" se pinta desde el array `PROJECTS` del último `<script>` de `index.html`. Para poner una foto, guarda la imagen en `assets/projects/` y cambia `img:null` por su ruta. `pending:true` marca un texto que falta por escribir; quítalo cuando lo completes.
