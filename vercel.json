@@ -10,5 +10,15 @@
       "destination": "https://rabbit-co.wixstudio.com/videos-familia",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/vision-board",
+      "destination": "https://plan-familiar-20.vercel.app/"
+    },
+    {
+      "source": "/vision-board/:path*",
+      "destination": "https://plan-familiar-20.vercel.app/:path*"
+    }
   ]
 }
