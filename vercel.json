@@ -17,6 +17,10 @@
       "destination": "https://plan-familiar-20.vercel.app/"
     },
     {
+      "source": "/vision-board/",
+      "destination": "https://plan-familiar-20.vercel.app/"
+    },
+    {
       "source": "/vision-board/:path*",
       "destination": "https://plan-familiar-20.vercel.app/:path*"
     }
